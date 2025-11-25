@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WithMEDeya - Deya Mutiara Ramadhani</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #FFC7E3;
+            --light-pink: #FFF5FB;
+            --accent-pink: #F06292;
+            --white-bg: #FDFBFF;
+            --text-dark: #1A1A1A;
+            --text-light: #333333;
+            --card-shadow: 0 4px 20px rgba(255, 182, 193, 0.25);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--white-bg);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background-color: #1A1A1A;
+            color: #FDFBFF;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Loading Animation */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        body.dark-mode #loading {
+            background: #1A1A1A;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--primary-pink);
+            border-top: 5px solid var(--accent-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--white-bg) !important;
+            box-shadow: var(--card-shadow);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .navbar {
+            background: #2A2A2A !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent-pink) !important;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .nav-link {
+            color: #FDFBFF !important;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-pink) !important;
+        }
+
+        .theme-toggle {
+            background: var(--primary-pink);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-pink);
+            transform: scale(1.05);
+        }
+
+        body.dark-mode .theme-toggle {
+            background: var(--accent-pink);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--white-bg) 100%);
+            padding: 100px 0 50px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        body.dark-mode .hero-section {
+            background: linear-gradient(135deg, #2A2A2A 0%, #1A1A1A 100%);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--primary-pink);
+            box-shadow: var(--card-shadow);
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            margin-bottom: 1rem;
+            animation: slideRight 1s ease-out;
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            animation: slideRight 1.2s ease-out;
+        }
+
+        body.dark-mode .hero-content h3 {
+            color: #CCC;
+        }
+
+        .btn-custom {
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 0.5rem;
+            animation: slideUp 1.4s ease-out;
+        }
+
+        .btn-primary-custom {
+            background: var(--accent-pink);
+            color: white;
+            border: 2px solid var(--accent-pink);
+        }
+
+        .btn-primary-custom:hover {
+            background: transparent;
+            color: var(--accent-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(240, 98, 146, 0.3);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--accent-pink);
+            border: 2px solid var(--accent-pink);
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--accent-pink);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(240, 98, 146, 0.3);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-pink);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--light-pink);
+        }
+
+        body.dark-mode .about-section {
+            background: #252525;
+        }
+
+        .about-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+            animation: fadeInScale 1s ease-out;
+        }
+
+        body.dark-mode .about-content {
+            background: #2A2A2A;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .about-content p {
+            color: #DDD;
+        }
+
+        /* Projects Section */
+        .project-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            animation: slideUpProject 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        body.dark-mode .project-card {
+            background: #2A2A2A;
+        }
+
+        @keyframes slideUpProject {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+        .project-card:nth-child(5) { animation-delay: 0.5s; }
+        .project-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(240, 98, 146, 0.4);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h4 {
+            color: var(--accent-pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+        }
+
+        body.dark-mode .project-content p {
+            color: #CCC;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--light-pink);
+        }
+
+        body.dark-mode .contact-section {
+            background: #252525;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: var(--white-bg);
+        }
+
+        body.dark-mode .gallery-section {
+            background: #1A1A1A;
+        }
+
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            padding: 20px;
+        }
+
+        .carousel-indicators button {
+            background-color: var(--accent-pink);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+        }
+
+        body.dark-mode .contact-form {
+            background: #2A2A2A;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid var(--primary-pink);
+            padding: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 0.2rem rgba(240, 98, 146, 0.25);
+        }
+
+        body.dark-mode .form-control {
+            background: #1A1A1A;
+            color: white;
+            border-color: var(--accent-pink);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-pink);
+            transform: scale(1.1) rotate(5deg);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--accent-pink);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        body.dark-mode footer {
+            background: #1A1A1A;
+            border-top: 2px solid var(--accent-pink);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 200px;
+                margin-bottom: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .btn-custom {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .carousel-item img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">WithMEDeya</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                    <img src="asset/deya1.jpg" alt="Deya Mutiara Ramadhani" class="profile-img">
+                </div>
+                <div class="col-lg-7 hero-content">
+                    <h1>Hi! I'm Deya Mutiara Ramadhani</h1>
+                    <h3>Business Digital Student</h3>
+                    <div>
+                        <a href="#contact" class="btn-custom btn-primary-custom">Contact Me</a>
+                        <a href="https://www.tiktok.com/@hazelnuttlattee8?_r=1&_t=ZS-91gykB53pr7" target="_blank" class="btn-custom btn-outline-custom">My TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="about-content">
+                        <p>
+                            Hello! Saya Deya Mutiara Ramadhani, seorang mahasiswi Business Digital yang passionate dalam dunia kreatif dan teknologi. Saya memiliki minat yang besar dalam UI/UX design, content creation, dan digital marketing.
+                        </p>
+                        <p>
+                            Dengan kombinasi antara kreativitas dan pemahaman bisnis digital, saya selalu berusaha untuk menciptakan konten yang menarik dan inovatif. Saya percaya bahwa setiap project adalah kesempatan untuk belajar dan berkembang.
+                        </p>
+                        <p>
+                            Mari berkolaborasi dan menciptakan sesuatu yang amazing bersama! ✨
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h4>UI/UX Design</h4>
+                            <p>Membuat desain interface yang user-friendly dan aesthetic untuk aplikasi mobile.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h4>Content Creation</h4>
+                            <p>Menghasilkan konten kreatif untuk social media dengan engagement tinggi.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h4>Video Editing</h4>
+                            <p>Mengedit video dengan transisi smooth dan color grading yang menarik.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h4>Digital Marketing</h4>
+                            <p>Strategi pemasaran digital untuk meningkatkan brand awareness dan engagement.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h4>Brand Identity</h4>
+                            <p>Merancang identitas visual brand yang konsisten dan memorable.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <div class="project-content">
+                            <h4>Social Media Management</h4>
+                            <p>Mengelola dan mengoptimalkan konten di berbagai platform social media.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title">My Gallery</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active"></button>
+                            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="2"></button>
+                            <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="asset/robllox1.jpg" class="d-block w-100" alt="Gallery 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="asset/roblox2.jpg" class="d-block w-100" alt="Gallery 2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="asset/robox3.jpg" class="d-block w-100" alt="Gallery 3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="asset/roblox4.jpg" class="d-block w-100" alt="Gallery 4">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="contact-form">
+                        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Nama</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Pesan</label>
+                                <textarea class="form-control" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-custom btn-primary-custom w-100">Kirim Pesan</button>
+                        </form>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/urfv.dyyz_?igsh=MWNzcjMycHJtcXFrMQ==" target="_blank" class="social-icon" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@hazelnuttlattee8?_r=1&_t=ZS-91gykB53pr7" target="_blank" class="social-icon" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/qr/PZIOUTBHF7KUF1" target="_blank" class="social-icon" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="mailto:deyutgim@gmail.com" class="social-icon" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-1"><strong>Deya Mutiara Ramadhani</strong></p>
+            <p class="mb-1">NIM: [062302006]</p>
+            <p>&copy; 2025 WithMEDeya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Loading Animation
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        // Check saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        themeToggle.addEventListener('click', function() {
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 0';
+            } else {
+                navbar.style.padding = '1rem 0';
+            }
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .about-content').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
